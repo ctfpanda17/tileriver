@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/proto", "crates/server", "crates/client"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/ctfpanda17/tileriver"
+
+[workspace.dependencies]
+tileriver-core = { path = "crates/core" }
+tileriver-proto = { path = "crates/proto" }
+tileriver-server = { path = "crates/server" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.54", features = ["full"] }
+socket2 = "0.6"
+if-addrs = "0.15"
+anyhow = "1"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# Release exe optimized for size: the game is light, so speed is not the bottleneck.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"

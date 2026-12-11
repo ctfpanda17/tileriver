@@ -1,0 +1,9 @@
+[package]
+name = "tileriver-core"
+description = "TileRiver rules engine: tiles, melds, turn validation and scoring"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true

@@ -1,0 +1,14 @@
+[package]
+name = "tileriver-server"
+description = "Authoritative TileRiver game server with LAN discovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tileriver-core.workspace = true
+tileriver-proto.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+if-addrs.workspace = true
+anyhow.workspace = true

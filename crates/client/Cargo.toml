@@ -1,0 +1,48 @@
+[package]
+name = "tileriver-client"
+description = "TileRiver desktop client (Bevy)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tileriver"
+path = "src/main.rs"
+
+[dependencies]
+tileriver-core.workspace = true
+tileriver-proto.workspace = true
+tileriver-server.workspace = true
+tokio.workspace = true
+socket2.workspace = true
+if-addrs.workspace = true
+# Only what a 2D tile game needs: no 3D, audio, bevy_ui, gamepads, scenes or image formats.
+bevy = { version = "0.20", default-features = false, features = [
+    "std",
+    "multi_threaded",
+    "async_executor",
+    "bevy_log",
+    "bevy_asset",
+    "bevy_winit",
+    "bevy_window",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_camera",
+    "bevy_color",
+    "bevy_image",
+    "bevy_mesh",
+    "bevy_shader",
+    "bevy_material",
+    "bevy_sprite",
+    "bevy_sprite_render",
+    "bevy_text",
+    "default_font",
+    "x11",
+    "wayland",
+] }
+bevy_egui = { version = "0.43", default-features = false, features = ["render", "default_fonts", "manage_clipboard"] }
+# Same winit as Bevy; used only to set the window/taskbar icon.
+winit = { version = "0.30", default-features = false }
+
+[build-dependencies]
+winresource = "0.1"
